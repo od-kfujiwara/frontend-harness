@@ -30,6 +30,8 @@ pnpm typecheck
 ## コード品質チェック
 
 ESLint で未使用の変数や React Hooks のルール違反などを検査します。
+`src/` の Vitest テストファイルには、検証の書き忘れや `test.only` の残し忘れなどを検出する推奨ルールも適用します。
+`e2e/` の Playwright テストファイルには、`await` の付け忘れなどを検出する推奨ルールを適用します。
 
 ```sh
 pnpm lint
@@ -41,6 +43,13 @@ Vitest でテストを実行します。
 
 ```sh
 pnpm test
+```
+
+Vitest のカバレッジを計測します。`src/` の実装はテストから未実行のファイルも集計し、合格ラインは設けません。
+詳細なレポートは `coverage/index.html` で確認できます。
+
+```sh
+pnpm test:coverage
 ```
 
 ## E2E テスト
@@ -56,6 +65,19 @@ Playwright でテストを実行します。
 ```sh
 pnpm test:e2e
 ```
+
+## ミューテーションテスト
+
+StrykerJS で実装に一時的な変更を加え、既存の Vitest テストが検出できるか確認します。
+対象は `stryker.config.mjs` の `mutate` で指定します。初期設定では `src/App.tsx` のみが対象です。
+通常の `pnpm test` には含めず、スコアによる合否判定もしません。
+
+```sh
+pnpm test:mutation
+```
+
+`reports/mutation/mutation.html` で結果を確認できます。`Killed` はテストが検出した変更、`Survived` はテストが通ったままの変更です。
+`Survived` のうち、仕様上重要な振る舞いが変わる箇所にテストを追加します。
 
 ## 設計品質チェック
 

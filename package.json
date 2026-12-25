@@ -13,7 +13,9 @@
     "scan:secrets:git": "betterleaks git --include=merges --redact --validate=false --analyze=false",
     "scan:secrets:fs": "betterleaks fs . --config .betterleaks.toml --redact --validate=false --analyze=false",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "test:mutation": "stryker run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -23,10 +25,15 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/vitest-runner": "10.2.0",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/eslint-plugin": "1.6.28",
     "eslint": "10.17.0",
+    "eslint-plugin-playwright": "2.12.3",
     "eslint-plugin-react-hooks": "7.1.1",
     "fallow": "3.59.1",
     "globals": "17.15.1",
