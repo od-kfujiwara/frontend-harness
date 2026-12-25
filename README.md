@@ -10,3 +10,7 @@ mise trust
 mise install
 pnpm install --frozen-lockfile
 ```
+
+## 設計品質チェック
+
+`pnpm lint:design` で Fallow を実行し、デッドコード・コードの重複・複雑度・循環依存をチェックします。
