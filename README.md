@@ -35,6 +35,28 @@ ESLint で未使用の変数や React Hooks のルール違反などを検査し
 pnpm lint
 ```
 
+## テスト
+
+Vitest でテストを実行します。
+
+```sh
+pnpm test
+```
+
+## E2E テスト
+
+初回は Playwright 用の Chromium をインストールします。
+
+```sh
+pnpm exec playwright install chromium
+```
+
+Playwright でテストを実行します。
+
+```sh
+pnpm test:e2e
+```
+
 ## 設計品質チェック
 
 Fallow でデッドコード・重複・複雑度・循環依存を検査します。
