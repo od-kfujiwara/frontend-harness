@@ -9,6 +9,9 @@
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "lint:design": "fallow",
+    "lint:security": "opengrep scan --enable-interfile --error src/",
+    "scan:secrets:git": "betterleaks git --include=merges --redact --validate=false --analyze=false",
+    "scan:secrets:fs": "betterleaks fs . --config .betterleaks.toml --redact --validate=false --analyze=false",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

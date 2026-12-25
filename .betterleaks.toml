@@ -1,0 +1,4 @@
+prefilter = '''attributes["path"] matches "^([.]/)?[.]git(/|$)"'''
+
+[extend]
+useDefault = true
